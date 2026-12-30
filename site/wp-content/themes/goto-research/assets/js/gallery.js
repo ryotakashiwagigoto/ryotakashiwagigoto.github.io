@@ -16,14 +16,14 @@
 		img.style.marginInline = 'auto';
 		var fig = img.closest('figure');
 		var cap = fig && fig.querySelector('figcaption');
-		if (cap) {
+		if (cap) { // keep the overlaid caption exactly as wide as the photo
 			cap.style.width = pct;
 			cap.style.left = ((100 - scale * 100) / 2).toFixed(2) + '%';
 		}
 	}
 
 	function start() {
-		var imgs = document.querySelectorAll('.wp-block-gallery figure.wp-block-image img');
+		var imgs = document.querySelectorAll('.wp-block-gallery figure.wp-block-image img, .gallery-page > figure.wp-block-image img');
 		Array.prototype.forEach.call(imgs, function (img) {
 			if (img.complete) { fit(img); } else { img.addEventListener('load', function () { fit(img); }); }
 		});
